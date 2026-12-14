@@ -290,6 +290,10 @@ boolean should_use_dinsey_ticket = define_property( "VMF.UseDinseylandfillTicket
 // Should we spend FunFunds on Dinsey food-cones, are save them for day passes?
 boolean should_eat_dinsey_food_cones = define_property( "VMF.EatDinseyFoodCones", "boolean", "false" ).to_boolean();
 
+// If you can't cast The Ode to Booze and no buffbot gives it to you,
+// should we abort (true) or drink without it (false)?
+boolean require_ode = define_property( "VMF.RequireOde", "boolean", "true" ).to_boolean();
+
 // Familiar to use for farming. If "none", we will choose one from those
 // you have available.
 
@@ -4301,7 +4305,11 @@ void ode_up( int needed )
 		}
 
 		if ( ode_turns < needed ) {
-		    abort( "Failed to acquire Ode" );
+		    if ( require_ode ) {
+			abort( "Failed to acquire Ode" );
+		    }
+		    print( "Failed to acquire Ode; drinking without it (VMF.RequireOde is false)", "red" );
+		    return;
 		}
 	    }
 	}
